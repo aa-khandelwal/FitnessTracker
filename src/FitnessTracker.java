@@ -29,7 +29,15 @@ public class FitnessTracker {
                 System.out.println("Total workouts: "+workouts.size());
             }
             else if (choice == 2) {
-                System.out.println("View Past Workouts Chosen");
+                if (workouts.isEmpty()) {
+                    System.out.println("No workouts stored yet.");
+                }
+                else {
+                    System.out.println("\nPast Workouts:");
+                    for (int i = 0; i < workouts.size(); i++) {
+                        System.out.println(i+1 + ". " + workouts.get(i));
+                    }
+                }
             }
             else if (choice == 3) {
                 System.out.println("Thanks for using the tracker!");
