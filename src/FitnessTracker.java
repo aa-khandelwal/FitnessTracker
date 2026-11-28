@@ -1,8 +1,10 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class FitnessTracker {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        ArrayList<String> workouts = new ArrayList<>();
         int choice = 0;
 
         while (choice != 3) {
@@ -21,10 +23,10 @@ public class FitnessTracker {
                 int reps = scanner.nextInt();
                 System.out.println("Enter weight in pounds(lbs): ");
                 double weight = scanner.nextDouble();
-                System.out.println("Exercise: "+exercise);
-                System.out.println("Sets: "+sets);
-                System.out.println("Reps: "+reps);
-                System.out.println("Weight: "+weight+" lbs");
+                String workout = exercise + " | Sets: "+sets+" | Reps: "+reps+" | Weight: "+weight+" lbs.";
+                workouts.add(workout);
+                System.out.println("Workout added successfully.");
+                System.out.println("Total workouts: "+workouts.size());
             }
             else if (choice == 2) {
                 System.out.println("View Past Workouts Chosen");
