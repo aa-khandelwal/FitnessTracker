@@ -1,5 +1,8 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.io.PrintWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class FitnessTracker {
     public static void main(String[] args) {
@@ -25,6 +28,7 @@ public class FitnessTracker {
                 double weight = scanner.nextDouble();
                 String workout = exercise + " | Sets: "+sets+" | Reps: "+reps+" | Weight: "+weight+" lbs.";
                 workouts.add(workout);
+                saveWorkout(workout);
                 System.out.println("Workout added successfully.");
                 System.out.println("Total workouts: "+workouts.size());
             }
@@ -47,5 +51,14 @@ public class FitnessTracker {
             }
         }
         scanner.close();
+    }
+    public static void saveWorkout(String workout) {
+        try {
+            PrintWriter writer = new PrintWriter(new FileWriter("workouts.txt", true));
+            writer.println(workout);
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Error saving workout.");
+        }
     }
 }
