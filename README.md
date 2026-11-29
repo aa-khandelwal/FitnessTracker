@@ -8,7 +8,7 @@ I want to make it easier for people to keep track of their workouts and see thei
 
 ## How It Works
 
-The program will allow users to:
+The program allows users to:
 - Add workouts with exercises, sets, reps, and weights.
 - Save workouts to a text file.
 - View past workouts.
@@ -30,9 +30,14 @@ The program will allow users to:
 
 ## Setup
 
-1. Download the GitHub repository.
-2. Open the project in VS Code.
-3. Run the Java program once it is completed.
+Make sure Java and Git are installed.
+Clone the repository and navigate to the source folder.
+Type this into terminal:
+
+git clone https://github.com/aa-khandelwal/FitnessTracker.git
+cd FitnessTracker/src
+javac FitnessTracker.java
+java FitnessTracker
 
 ## Usage
 
@@ -42,6 +47,23 @@ The program will have a simple menu:
 2. View Workouts
 3. Delete Workout
 4. Exit
+
+## Example Input
+
+Enter exercise name: Bench Press
+Enter number of sets: 3
+Enter number of reps: 10
+Enter weight (lbs): 135
+
+## Example Output
+
+Workout added successfully!
+Total workouts: 1
+
+When viewing past workouts (option 2):
+
+Past Workouts:
+1. Bench Press | Sets: 3 | Reps: 10 | Weight: 135.0 lbs
 
 ## Demo
 
@@ -54,7 +76,7 @@ Fitness Tracker Walkthrough: https://youtu.be/YVAKsv8kYMc
 - [x] View past workouts
 - [x] Load saved workouts upon startup
 - [x] Validate user input
-- [x] Edit or delete workouts
+- [x] Delete past workouts
 
 ## Future Improvements
 - [ ] Show workout progress graphs
@@ -70,4 +92,4 @@ Fitness Tracker Walkthrough: https://youtu.be/YVAKsv8kYMc
 
 Aarav Khandelwal
 
-**Status:** Currently in development.
+**Status:** MVP and additional Schedule feature completed
