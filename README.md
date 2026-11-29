@@ -1,6 +1,6 @@
 # Fitness Tracker
 
-A simple Java program to record and view workouts.
+A simple Java program to record, view, and delete workouts.
 
 ## The Problem
 
@@ -12,6 +12,9 @@ The program will allow users to:
 - Add workouts with exercises, sets, reps, and weights.
 - Save workouts to a text file.
 - View past workouts.
+- Automatically load saved workouts when the program starts.
+- Delete previously recorded workouts.
+- Handle invalid user input without crashing on common input errors.
 
 ### System Diagram
 
@@ -20,9 +23,9 @@ The program will allow users to:
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries:** Scanner, ArrayList, PrintWriter
-- **Data Storage:** Text file
-- **Tools:** VS Code, GitHub
+- **Libraries:** Scanner, ArrayList, PrintWriter, FileWriter
+- **Data Storage:** Text file (workouts.txt)
+- **Tools:** VS Code, GitHub, Git
 - **External Data:** None
 
 ## Setup
@@ -37,7 +40,8 @@ The program will have a simple menu:
 
 1. Add Workout
 2. View Workouts
-3. Exit
+3. Delete Workout
+4. Exit
 
 ## Roadmap
 
@@ -45,7 +49,7 @@ The program will have a simple menu:
 - [x] View past workouts
 - [ ] Show workout progress graphs
 - [ ] Set workout goals
-- [ ] Edit or delete workouts
+- [x] Edit or delete workouts
 
 ## Project Documents
 
