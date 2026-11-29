@@ -43,13 +43,23 @@ The program will have a simple menu:
 3. Delete Workout
 4. Exit
 
+## Demo
+
+Fitness Tracker Walkthrough: https://youtu.be/YVAKsv8kYMc
+
 ## Roadmap
 
+## Completed Features
 - [x] Add and save workouts
 - [x] View past workouts
-- [ ] Show workout progress graphs
-- [ ] Set workout goals
+- [x] Load saved workouts upon startup
+- [x] Validate user input
 - [x] Edit or delete workouts
+
+## Future Improvements
+- [ ] Show workout progress graphs
+- [ ] Set personal workout goals
+- [ ] Edit existing workouts
 
 ## Project Documents
 
