@@ -18,21 +18,49 @@ public class FitnessTracker {
             System.out.println("1. Add Workout");
             System.out.println("2. View Past Workouts");
             System.out.println("3. Exit Tracker");
+            if (!scanner.hasNextInt()) {
+                System.out.println("Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
             choice = scanner.nextInt();
             if (choice == 1) {
                 scanner.nextLine();
-                System.out.println("Enter exercise name: ");
-                String exercise = scanner.nextLine();
-                System.out.println("Enter number of sets: ");
+                System.out.print("Enter exercise name: ");
+                String exercise = scanner.nextLine().trim();
+                if (exercise.isEmpty()) {
+                    System.out.println("Exercise name cannot be empty.");
+                    continue;
+                }
+                System.out.print("Enter number of sets: ");
+                if(!scanner.hasNextInt()) {
+                    System.out.println("Invalid number of sets.");
+                    scanner.nextLine();
+                    continue;
+                }
                 int sets = scanner.nextInt();
-                System.out.println("Enter number of reps: ");
+                System.out.print("Enter number of reps: ");
+                if(!scanner.hasNextInt()) {
+                    System.out.println("Invalid number of reps.");
+                    scanner.nextLine();
+                    continue;
+                }
                 int reps = scanner.nextInt();
-                System.out.println("Enter weight in pounds(lbs): ");
+                System.out.print("Enter weight (lbs): ");
+                if(!scanner.hasNextDouble()) {
+                    System.out.println("Invalid weight.");
+                    scanner.nextLine();
+                    continue;
+                }
                 double weight = scanner.nextDouble();
-                String workout = exercise + " | Sets: "+sets+" | Reps: "+reps+" | Weight: "+weight+" lbs.";
+                if (sets <= 0 || reps <= 0 || weight < 0 || !Double.isFinite(weight)) {
+                    System.out.println("Invalid workout information.");
+                    continue;
+                }
+                String workout = exercise + " | Sets: " +sets+ " | Reps: "+reps+" | Weight: "+weight+" lbs";
                 workouts.add(workout);
                 saveWorkout(workout);
-                System.out.println("Workout added successfully.");
+                System.out.println("Workout added successfully!");
                 System.out.println("Total workouts: "+workouts.size());
             }
             else if (choice == 2) {
