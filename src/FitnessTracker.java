@@ -10,14 +10,16 @@ public class FitnessTracker {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<String> workouts = new ArrayList<>();
+        //loads previously stored workouts into arraylist
         loadWorkouts(workouts);
         int choice = 0;
 
         while (choice != 4) {
+            //Display menu for user to choose from
             System.out.println("\nFitness Tracker");
             System.out.println("1. Add Workout");
             System.out.println("2. View Past Workouts");
-            System.out.println("3. Delete Tracker");
+            System.out.println("3. Delete Workout");
             System.out.println("4. Exit");
             if (!scanner.hasNextInt()) {
                 System.out.println("Please enter a number.");
@@ -26,6 +28,7 @@ public class FitnessTracker {
             }
             choice = scanner.nextInt();
             if (choice == 1) {
+                //collect information about workout and validate user input before adding workout
                 scanner.nextLine();
                 System.out.print("Enter exercise name: ");
                 String exercise = scanner.nextLine().trim();
@@ -58,12 +61,14 @@ public class FitnessTracker {
                     System.out.println("Invalid workout information.");
                     continue;
                 }
+                //Store the workout information as a String into the arraylist and txt file.
                 String workout = exercise + " | Sets: " +sets+ " | Reps: "+reps+" | Weight: "+weight+" lbs";
                 workouts.add(workout);
                 saveWorkout(workout);
                 System.out.println("Workout added successfully!");
                 System.out.println("Total workouts: "+workouts.size());
             }
+            //use for loop to display each workout in the arraylist in order
             else if (choice == 2) {
                 if (workouts.isEmpty()) {
                     System.out.println("No workouts stored yet.");
@@ -75,6 +80,7 @@ public class FitnessTracker {
                     }
                 }
             }
+            //sllow user to view all the workouts stored and pick one to be deleted
             else if (choice == 3) {
                 if(workouts.isEmpty()) {
                     System.out.println("No workouts to delete.");
@@ -90,6 +96,7 @@ public class FitnessTracker {
                         continue;
                     }
                     int number = scanner.nextInt();
+                    //remove selected workout if number is valid and update txt file accordingly
                     if (number >= 1 && number <= workouts.size()) {
                         workouts.remove(number - 1);
                         saveAllWorkouts(workouts);
@@ -106,6 +113,7 @@ public class FitnessTracker {
         }
         scanner.close();
     }
+    //method to append new workout to txt file without overwriting existing contents.
     public static void saveWorkout(String workout) {
         try {
             PrintWriter writer = new PrintWriter(new FileWriter("workouts.txt", true));
@@ -115,6 +123,7 @@ public class FitnessTracker {
             System.out.println("Error saving workout.");
         }
     }
+    //method to read saved workouts from txt file into empty arraylist when program is started
     public static void loadWorkouts(ArrayList<String> workouts) {
         try {
             Scanner fileScanner = new Scanner(new File("workouts.txt"));
@@ -126,6 +135,7 @@ public class FitnessTracker {
 
         }
     }
+    //method to update the txt file to display remaining workouts after a workout is deleted
     public static void saveAllWorkouts(ArrayList<String> workouts) {
         try {
             PrintWriter writer = new PrintWriter("workouts.txt");
