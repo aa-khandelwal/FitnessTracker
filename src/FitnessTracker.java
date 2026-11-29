@@ -3,11 +3,14 @@ import java.util.ArrayList;
 import java.io.PrintWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 public class FitnessTracker {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         ArrayList<String> workouts = new ArrayList<>();
+        loadWorkouts(workouts);
         int choice = 0;
 
         while (choice != 3) {
@@ -59,6 +62,17 @@ public class FitnessTracker {
             writer.close();
         } catch (IOException e) {
             System.out.println("Error saving workout.");
+        }
+    }
+    public static void loadWorkouts(ArrayList<String> workouts) {
+        try {
+            Scanner fileScanner = new Scanner(new File("workouts.txt"));
+            while (fileScanner.hasNextLine()) {
+                workouts.add(fileScanner.nextLine());
+            }
+            fileScanner.close();
+        } catch (FileNotFoundException e) {
+
         }
     }
 }

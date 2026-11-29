@@ -41,8 +41,8 @@ The program will have a simple menu:
 
 ## Roadmap
 
-- [ ] Add and save workouts
-- [ ] View past workouts
+- [x] Add and save workouts
+- [x] View past workouts
 - [ ] Show workout progress graphs
 - [ ] Set workout goals
 - [ ] Edit or delete workouts
