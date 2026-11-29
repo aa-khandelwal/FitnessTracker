@@ -13,11 +13,12 @@ public class FitnessTracker {
         loadWorkouts(workouts);
         int choice = 0;
 
-        while (choice != 3) {
+        while (choice != 4) {
             System.out.println("\nFitness Tracker");
             System.out.println("1. Add Workout");
             System.out.println("2. View Past Workouts");
-            System.out.println("3. Exit Tracker");
+            System.out.println("3. Delete Tracker");
+            System.out.println("4. Exit");
             if (!scanner.hasNextInt()) {
                 System.out.println("Please enter a number.");
                 scanner.nextLine();
@@ -75,9 +76,31 @@ public class FitnessTracker {
                 }
             }
             else if (choice == 3) {
-                System.out.println("Thanks for using the tracker!");
-            }
-            else {
+                if(workouts.isEmpty()) {
+                    System.out.println("No workouts to delete.");
+                } else {
+                    System.out.println("\nPast Workouts:");
+                    for (int i = 0; i < workouts.size(); i++) {
+                        System.out.println((i+1) + "." + workouts.get(i));
+                    }
+                    System.out.print("Enter workout number to delete: ");
+                    if(!scanner.hasNextInt()) {
+                        System.out.println("Invalid workout number.");
+                        scanner.nextLine();
+                        continue;
+                    }
+                    int number = scanner.nextInt();
+                    if (number >= 1 && number <= workouts.size()) {
+                        workouts.remove(number - 1);
+                        saveAllWorkouts(workouts);
+                        System.out.println("Workout deleted.");
+                    } else {
+                        System.out.println("Invalid workout number.");
+                    }
+                }
+            } else if (choice == 4) {
+                System.out.println("Goodbye!");
+            } else {
                 System.out.println("Choice not valid. Please choose again.");
             }
         }
@@ -101,6 +124,17 @@ public class FitnessTracker {
             fileScanner.close();
         } catch (FileNotFoundException e) {
 
+        }
+    }
+    public static void saveAllWorkouts(ArrayList<String> workouts) {
+        try {
+            PrintWriter writer = new PrintWriter("workouts.txt");
+            for (String workout : workouts) {
+                writer.println(workout);
+            }
+            writer.close();
+        } catch (IOException e) {
+            System.out.println("Error updating workouts.");
         }
     }
 }
